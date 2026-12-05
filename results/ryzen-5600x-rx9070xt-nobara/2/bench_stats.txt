@@ -1,0 +1,10 @@
+width=2560
+height=1440
+seconds=60
+frames=1725
+average=28.8
+low_1pct=15.6
+lowest=26.1
+highest=31.8
+vram_gb=9.0
+ram_gb=3.6
