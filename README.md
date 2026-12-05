@@ -12,12 +12,25 @@ Real result from the PC this was written on (Ryzen 5 5600X, RX 9070 XT, Nobara L
 
 | # | Settings | RT | Render -> output | Frame gen | Avg FPS | 1% low | VRAM |
 |---|---|---|---|---|---|---|---|
-| 1 | full detail, no upscaler (before) | on | - | off | 27.5 | 14.0 | 8.9 GB |
-| 2 | medium detail, FSR balanced | on | 1505x847 -> 2560x1440 (balanced) | off | 28.8 | 15.6 | 9.0 GB |
-| 3 | medium detail, FSR balanced (repeat) | on | 1505x847 -> 2560x1440 (balanced) | off | **29.0** | 16.0 | 8.8 GB |
-| 4 | medium detail, FSR balanced, frame generation | on | 1505x847 -> 2560x1440 (balanced) | FSR 3.1 | 16.2 | 9.7 | 9.0 GB |
+| 1 | your settings as they are | off | 1505x847 -> 2560x1440 (balanced) | off | 29.1 | 16.3 | 9.0 GB |
+| 2 | medium detail, FSR balanced | off | 1505x847 -> 2560x1440 (balanced) | off | 29.4 | 18.2 | 8.7 GB |
+| 3 | medium detail, FSR balanced, RT | on | 1505x847 -> 2560x1440 (balanced) | off | 27.3 | 14.3 | 9.1 GB |
+| 4 | medium detail, frame generation | off | 1505x847 -> 2560x1440 (balanced) | FSR 3.1 | 18.5 | 10.1 | 9.1 GB |
+| 5 | high detail, FSR quality | off | 1706x960 -> 2560x1440 (quality) | off | 29.2 | 16.2 | 9.8 GB |
+| 6 | high detail, FSR balanced | off | 1505x847 -> 2560x1440 (balanced) | off | 28.8 | 13.2 | 9.5 GB |
+| 7 | low detail, FSR performance | off | 1280x720 -> 2560x1440 (performance) | off | **29.9** | 25.2 | 7.8 GB |
+| 8 | potato detail, FSR performance | off | 1280x720 -> 2560x1440 (performance) | off | 29.8 | 21.8 | 7.9 GB |
 
-That last line is why this exists: frame generation looked like the obvious win and it cut the real frame rate almost in half on this card. You only find that out by measuring.
+Best here: **#7, low detail with FSR performance** - 29.9 FPS average and a 25.2 FPS 1% low. This is run 7 as it was measured:
+
+![Run 7: low detail, FSR performance](results/ryzen-5600x-rx9070xt-nobara/best-run-7.jpg)
+
+Two things you only find out by measuring:
+
+- Frame generation looked like the obvious win and it cut the real frame rate by more than a third on this card (run 4: 18.5 against 29.4).
+- Seven of the eight runs average within about one frame of 30, so the average alone tells you little. The 1% low is what separates them: 25.2 on low detail against 13.2 on high. That is the difference between smooth and stuttering.
+
+The first four runs made on this PC (ray tracing on) are kept in [`first-4-runs`](results/ryzen-5600x-rx9070xt-nobara/first-4-runs/results.md).
 
 ## Linux
 

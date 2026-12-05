@@ -1,0 +1,5 @@
+n,label,rt,fsr,render,output,framegen,average,low_1pct,lowest,highest,world_avg,world_low5,at_30,under_20,generated,vram_gb,ram_gb,seconds,frames,exit,settings
+1,"full detail, no upscaler (before)",on,,,,off,27.5,14.0,24.7,29.9,26.4,24.0,5,5,,8.9,3.5,60,1648,0,
+2,"medium detail, FSR balanced",on,balanced,1505x847,2560x1440,off,28.8,15.6,26.1,31.8,27.0,20.7,20,5,,9.0,3.6,60,1725,0,VICTORY_OUTPUT=2560x1440 VICTORY_FULLSCREEN_RES=2560x1440 VICTORY_PRESET=medium
+3,"medium detail, FSR balanced (repeat)",on,balanced,1505x847,2560x1440,off,29.0,16.0,26.5,30.6,27.9,23.9,35,5,,8.8,3.5,60,1737,0,VICTORY_OUTPUT=2560x1440 VICTORY_FULLSCREEN_RES=2560x1440 VICTORY_PRESET=medium VICTORY_FSR_4K=balanced
+4,"medium detail, FSR balanced, frame generation",on,balanced,1505x847,2560x1440,FSR 3.1,16.2,9.7,15.0,16.9,15.5,11.9,0,100,,9.0,3.5,60,971,0,VICTORY_OUTPUT=2560x1440 VICTORY_FULLSCREEN_RES=2560x1440 VICTORY_PRESET=medium VICTORY_FSR_4K=balanced VICTORY_FIDELITYFX_FRAMEGEN=1
