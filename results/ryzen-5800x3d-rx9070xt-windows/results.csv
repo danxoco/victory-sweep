@@ -1,0 +1,7 @@
+"n","label","console","result","world_s","samples","avg_fps","lowest_5s","p99_ms","longest_ms","draws","black","exit","settings"
+"1","your settings as they are","series-x","ok","46","26","34.3","23.3","31.7","101.3","6182","0.07",,""
+"2","upscaler off (the game's own scaling)","series-x","ok","60","27","33.8","22.3","31.6","87.9","5517","0.07",,"upscaler=off"
+"3","1080p output","series-x","ok","60","27","33.7","25","32.8","276.5","5762","0.09",,"resolution=1920x1080"
+"4","FSR performance","series-x","ok","45","26","33.2","26.2","33.8","544.9","5206","0.07",,"upscaler=fsr; upscaler_mode=performance"
+"5","FSR quality","series-x","ok","60","27","26.6","4.8","64.1","1217.7","6275","0.07",,"upscaler=fsr; upscaler_mode=quality"
+"6","low detail","series-x","ok","45","26","32.4","22.4","34.7","167.4","6708","0.07",,"lod_scale=0.5; directional_shadow_quality=low; local_shadow_quality=low; reflection_quality=low; volumetrics_quality=low; global_illumination_quality=low; lighting_quality=low"

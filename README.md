@@ -56,17 +56,64 @@ Results land in `results/<date>/`: `results.md` (paste it anywhere), `results.cs
 
 ## Windows
 
-You need VIctory-xmem built for Windows (see its `docs/BUILD.md`) and your own copy's executable. From a normal PowerShell window, not as administrator:
+There are two Windows builds around, and each has its own script. Run them from a normal PowerShell window (not as administrator) with the game closed.
+
+### The "larp" build - tested on a real PC
+
+Real result (Ryzen 7 5800X3D, RX 9070 XT, 32 GB, Windows 11), in [`results/ryzen-5800x3d-rx9070xt-windows`](results/ryzen-5800x3d-rx9070xt-windows/results.md):
+
+| # | Settings | Avg FPS | Lowest 5 s | Longest frame |
+|---|---|---|---|---|
+| 1 | your settings as they are | **34.3** | 23.3 | 101 ms |
+| 2 | upscaler off | 33.8 | 22.3 | 88 ms |
+| 3 | 1080p output | 33.7 | 25.0 | 277 ms |
+| 4 | FSR performance | 33.2 | **26.2** | 545 ms |
+| 5 | FSR quality | 26.6 | 4.8 | 1218 ms |
+| 6 | low detail | 32.4 | 22.4 | 167 ms |
+
+You need Larp already working and started once, so its settings file exists. Then:
 
 ```
 git clone https://github.com/danxoco/victory-sweep
 cd victory-sweep
+powershell -ExecutionPolicy Bypass -File windows\larp-sweep.ps1 -Larp C:\path\to\Larp
+```
+
+Nine runs of two minutes take about 35 minutes. The game window opens and closes by itself; leave the PC alone meanwhile.
+
+| Option | What it does |
+|---|---|
+| `-Larp FOLDER` | the Larp folder (the one with `bin\larp.exe`) |
+| `-Minutes N` | minutes measured in the world per run, 1 to 60 (default 2) |
+| `-Matrix FILE` | your own list of runs (default `windows\larp-matrix.conf`) |
+| `-WorldWait N` | minutes a run may take to reach the world (default 4; raise it right after an update, while shaders build) |
+| `-DryRun` | show what would run, start nothing |
+
+What it does that a test by hand usually gets wrong:
+
+- **It really starts the game.** The title screen waits for a button. The script has Larp press it itself, so it does not matter which window is in front. Key presses sent from outside never reached the game here.
+- **Only the open world counts.** A menu draws under 100 things a frame at 60 FPS, which flatters every setting. A sample is scored only when the frame has more than 2000 draws. A run that never gets there is reported as such, not scored.
+- **Your settings come back.** Each run writes its values into the game's `settings.ini` and the file is restored after every run, also when you stop with Ctrl+C. If the window is killed outright, the original is still beside it as `settings.ini.sweep-backup`.
+
+The list is `windows\larp-matrix.conf`, one run per line:
+
+```
+x|s | label shown in the table | settings for this run only, separated by ;
+```
+
+`x` shows the game an Xbox Series X, `s` a Series S (lighter). Any key of `settings.ini` works. `stream_budget=3000` sets the texture budget in MB.
+
+Each run also saves a picture of the game window. Look at the pictures before you share them: on a scaled display they can catch part of your desktop.
+
+### VIctory-xmem on Windows - not tested on a real PC
+
+You need VIctory-xmem built for Windows (see its `docs/BUILD.md`) and your own copy's executable:
+
+```
 powershell -ExecutionPolicy Bypass -File windows\sweep.ps1 -Victory C:\VIctory-xmem -Exe D:\Game\game_scarlett_master.exe
 ```
 
-Same list, same table. Options: `-Minutes`, `-Matrix`, `-Output 2560x1440`, `-Build release`, `-DryRun`.
-
-**Status of the Windows script:** the logic is tested (settings per run, the score read back, the table, a run that crashes), but against a stand-in for the game, not on a real Windows gaming PC yet. If you run it, please open an issue with what happened, working or not.
+Same list as Linux (`matrix.conf`), same table. Options: `-Minutes`, `-Matrix`, `-Output 2560x1440`, `-Build release`, `-DryRun`. Its logic is tested against a stand-in for the game only. If you run it, please open an issue with what happened, working or not.
 
 ## Choosing what to test
 

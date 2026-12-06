@@ -16,13 +16,15 @@ param(
     [Parameter(Mandatory)][string]$Victory,
     [Parameter(Mandatory)][string]$Exe,
     [ValidateRange(2, 240)][int]$Minutes = 3,
-    [string]$Matrix = (Join-Path $PSScriptRoot '..\matrix.conf'),
+    [string]$Matrix = '',
     [ValidatePattern('^(\d+x\d+)?$')][string]$Output = '',
     [ValidateSet('diag', 'release')][string]$Build = 'diag',
     [string]$VictoryExe = '',
     [switch]$DryRun
 )
 $ErrorActionPreference = 'Stop'
+$here = if ($PSScriptRoot) { $PSScriptRoot } else { Split-Path -Parent $MyInvocation.MyCommand.Path }
+if (-not $Matrix) { $Matrix = Join-Path $here '..\matrix.conf' }
 if (-not $VictoryExe) { $VictoryExe = Join-Path $Victory "target\$Build\victory.exe" }
 if (-not (Test-Path (Join-Path $Victory 'presets'))) { Write-Host "No presets folder in $Victory. Is that the VIctory-xmem folder?"; exit 1 }
 $Victory = (Resolve-Path $Victory).Path
@@ -57,7 +59,7 @@ function Expand-Settings([string]$text) {
 
 $lines = @(Get-Content $Matrix | Where-Object { $_ -notmatch '^\s*(#|$)' })
 $stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
-$res = Join-Path $PSScriptRoot "..\results\$stamp"
+$res = Join-Path $here "..\results\$stamp"
 if (-not $DryRun) {
     New-Item -ItemType Directory -Force $res | Out-Null
     $res = (Resolve-Path $res).Path
